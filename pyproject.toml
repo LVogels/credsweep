@@ -1,0 +1,18 @@
+# Dev tooling only. credsweep itself is a single stdlib-only file: no install needed.
+[tool.black]
+line-length = 100
+target-version = ["py38"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py38"
+extend-exclude = ["tests/fixtures"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP", "I", "SIM"]
+# UP006/UP007/UP035: keep typing.List/Optional so the file reads the same on 3.8.
+# UP032: str.format is used deliberately in a few places for readability.
+ignore = ["UP006", "UP007", "UP035", "UP032", "UP045", "SIM108", "SIM905"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
