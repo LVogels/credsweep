@@ -1220,9 +1220,9 @@ def format_table(views: List[Dict[str, object]], color: bool, width: int, raw: b
     caps = [8, 24, 60, 44]
     widths = [min(max([len(headers[c])] + [len(r[c]) for r in rows]), caps[c]) for c in range(4)]
     ctx_w = max(20, width - sum(widths) - 3 * 4)
-    out = [" | ".join(h.ljust(w) for h, w in zip(headers, widths + [ctx_w])).rstrip()]
+    out = [" | ".join(h.ljust(w) for h, w in zip(headers, widths + [ctx_w], strict=False)).rstrip()]
     out.append("-+-".join("-" * w for w in widths + [ctx_w]))
-    for r, v in zip(rows, views):
+    for r, v in zip(rows, views, strict=False):
         cells = [
             _cut(r[0], widths[0]).ljust(widths[0]),
             _cut(r[1], widths[1]).ljust(widths[1]),
@@ -1384,7 +1384,7 @@ def render_banner(color: bool, width: int, raw: bool = False) -> str:
         return "\n".join(["  " + c("1;36", "credsweep")] + footer) + "\n"
     show_key = width >= _LOGO_WIDTH + max(len(k) for k in _KEY) + 2
     lines = []
-    for logo, key in zip(_LOGO, _KEY):
+    for logo, key in zip(_LOGO, _KEY, strict=False):
         line = c("1;36", logo.ljust(_LOGO_WIDTH) if show_key and key else logo)
         if show_key:
             line += c("33", key)
