@@ -18,7 +18,7 @@ a report.
 ## Quick start
 
 There is nothing to install. credsweep is one Python file that uses only the standard
-library, so any box with `python3` (3.8 or newer) can run it.
+library, so any box with `python3` (3.10 or newer) can run it.
 
 ```sh
 # on your own machine
